@@ -1,13 +1,13 @@
 var items = [
-    { n: "Chocolate chunk cookies", d: "Crisp edges, soft centres, generous chocolate.", p: 14, l: "chocolate chunk cookie" },
-    { n: "Chocolate fudge cake", d: "A rich little celebration, any day.", p: 48, l: "chocolate fudge cake" },
-    { n: "Vanilla-glazed cinnamon rolls", d: "Soft swirls with a sweet vanilla finish.", p: 18, l: "cinnamon rolls" }
+    { n: "Chocolate chunk cookies", d: "Crisp edges, soft centres, generous chocolate.", p: 14, l: "chocolate chunk cookie on a plate", img: "../assets/images/chocolate chunk cookie.webp" },
+    { n: "vanilla fudge cake", d: "A rich little celebration, any day.", p: 48, l: "vanilla fudge cake", img: "../assets/images/vanilla fudge cake.webp" },
+    { n: "cinnamon rolls", d: "Soft swirls with a sweet vanilla finish.", p: 18, l: "cinnamon rolls", img: "../assets/images/cinnamon rolls.webp" }
 ];
 var heart = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>';
 var box = document.getElementById("products"), count = 0, out = document.getElementById("count");
 items.forEach(function (it, i) {
     var c = document.createElement("article"); c.className = "shop";
-    c.innerHTML = '<div class="awn-wrap" aria-hidden="true"><div class="awn"></div></div><div class="card"><div class="ph" style="background:radial-gradient(circle at ' + (30 + i * 20) + '% 30%,var(--sugar),' + (i === 1 ? 'var(--cream)' : 'var(--blue)') + ')"><button type="button" class="icon heart" aria-pressed="false" aria-label="Add ' + it.n + ' to wishlist">' + heart + '</button><span>Photo: ' + it.l + '</span></div><h3>' + it.n + '</h3><p>' + it.d + '</p><div class="buy"><span class="price">$' + it.p + '</span><button type="button" class="btn add">Add to cart</button></div></div>';
+    c.innerHTML = '<div class="awn-wrap" aria-hidden="true"><div class="awn"></div></div><div class="card"><div class="ph"><img src="' + it.img + '" alt="' + it.l + '" loading="lazy"><button type="button" class="icon heart" aria-pressed="false" aria-label="Add ' + it.n + ' to wishlist">' + heart + '</button></div><h3>' + it.n + '</h3><p>' + it.d + '</p><div class="buy"><span class="price">$' + it.p + '</span><button type="button" class="btn add">Add to cart</button></div></div>';
     box.appendChild(c);
 });
 box.addEventListener("click", function (e) {

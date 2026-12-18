@@ -52,8 +52,8 @@
         grid-column: 1/-1
     }
 
-    .logo b {
-        font-size: 34px
+    .logo img {
+        height: 40px;
     }
 }
 
