@@ -20,3 +20,26 @@ var burger = document.getElementById("burger"), menu = document.getElementById("
 burger.addEventListener("click", function () { var o = menu.classList.toggle("open"); burger.setAttribute("aria-expanded", o); });
 menu.addEventListener("click", function () { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); });
 
+var login = document.getElementById("login");
+if (login) {
+    var views = { login: document.getElementById("view-login"), register: document.getElementById("view-register") };
+    function showView(name) {
+        views.login.hidden = name !== "login";
+        views.register.hidden = name !== "register";
+        views[name].querySelector("input").focus();
+    }
+    document.getElementById("account").addEventListener("click", function () {
+        showView("login");
+        login.showModal();
+    });
+    login.addEventListener("click", function (e) {
+        if (e.target.closest(".modal-x")) { login.close(); return; }
+        var t = e.target.closest("[data-view]");
+        if (t) { showView(t.dataset.view); return; }
+        var r = login.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) { login.closest(); }
+
+    });
+    document.getElementById("login-form").addEventListener("submit", function (e) { e.preventDefault(); login.closest(); });
+    document.getElementById("register-form").addEventListener("submit", function (e) { e.preventDefault(); this.reset(); login.closest(); });
+}
