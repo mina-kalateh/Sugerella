@@ -98,3 +98,9 @@
   .row img { width: 64px; height: 64px; }
   .qty { grid-column: 1 / -1; }
 }
+
+/* tablet */
+@media (min-width: 521px) and (max-width: 1024px) {
+  .wrap { padding-left: 32px; padding-right: 32px; }
+  .grid, .grid[data-page="shop"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+}

@@ -495,7 +495,7 @@ footer {
     background: var(--cream);
     border-top: 1.5px solid var(--choc);
     padding: 48px 0 32px;
-    margin-top: 24px;
+    margin-top: 0;
 }
 
 .fgrid {
@@ -777,19 +777,207 @@ button.link {
 }
 
 /* shop page */
-.head h1 { font-size: clamp(36px, 5vw, 52px); }
-.filters { display: flex; gap: 8px; flex-wrap: wrap; }
-.filters .btn[aria-pressed="true"] { background: var(--blue); }
-.shop[hidden] { display: none; }
-.grid[data-page="shop"] { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.head h1 {
+    font-size: clamp(36px, 5vw, 52px);
+}
 
-.narrow { max-width: 460px; margin: 0 auto; }
-.form label { display: grid; gap: 4px; }
-#q { width: 100%; min-height: 48px; padding: 0 18px; margin-bottom: 36px; border: 1.5px solid var(--choc); border-radius: 999px; font: 16px var(--sans); }
-.row { display: grid; grid-template-columns: 80px 1fr auto; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px dashed var(--choc); }
-.row img { width: 80px; height: 80px; object-fit: cover; border-radius: 12px; }
-.qty { display: flex; align-items: center; gap: 4px; }
-.total { font-size: 20px; font-weight: 600; }
-.detail { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-.detail img { display: block; }
-.form[hidden] { display: none; }
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filters .btn[aria-pressed="true"] {
+    background: var(--blue);
+}
+
+.shop[hidden] {
+    display: none;
+}
+
+.grid[data-page="shop"] {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.narrow {
+    max-width: 460px;
+    margin: 0 auto;
+}
+
+.form label {
+    display: grid;
+    gap: 4px;
+}
+
+#q {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 18px;
+    margin-bottom: 36px;
+    border: 1.5px solid var(--choc);
+    border-radius: 999px;
+    font: 16px var(--sans);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--choc);
+}
+
+.row img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.total {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.detail img {
+    display: block;
+}
+
+.form[hidden] {
+    display: none;
+}
+
+main>section:last-child {
+    padding-bottom: 40px;
+}
+
+.story-page>section.story-ending:last-child {
+    padding-bottom: 40px !important;
+}
+
+.grid {
+    align-items: stretch;
+}
+
+.shop {
+    display: flex;
+    flex-direction: column;
+}
+
+.shop .card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.shop .buy {
+    margin-top: auto;
+}
+
+.shop .ph img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0 0 0 auto;
+    width: min(400px, 100%);
+    height: 100%;
+    max-height: 100%;
+    padding: 20px;
+    border: 0;
+    border-left: 1.5px solid var(--choc);
+    background: var(--sugar);
+    color: var(--choc);
+}
+
+.drawer::backdrop {
+    background: rgb(74 46 36 / .45);
+}
+
+.drawer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.drawer .row {
+    grid-template-columns: 64px 1fr;
+}
+
+.drawer .row img {
+    width: 64px;
+    height: 64px;
+}
+
+.drawer .qty {
+    grid-column: 1 / -1;
+}
+
+.empty {
+    text-align: center;
+}
+
+.empty img {
+    max-width: 70%;
+}
+
+.info {
+    max-width: 800px;
+    margin: 48px auto 0;
+}
+
+.info video,
+.steps img {
+    width: 100%;
+    border-radius: 16px;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.slot {
+    display: grid;
+    place-items: center;
+    min-height: 140px;
+    border: 1.5px dashed var(--choc);
+    border-radius: 16px;
+}
+
+.drawer .awn-wrap {
+    position: static;
+    margin: -20px -20px 12px;
+}
+
+main>:first-child {
+    margin-top: 0 !important;
+}
+
+main>section:first-child {
+    padding-top: 24px !important;
+}
+
+main>#bakes:first-child {
+    border-top: 0;
+}

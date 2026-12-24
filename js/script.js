@@ -5,9 +5,15 @@ var items = [
   { id: "fudge-cake", c: "cake", n: "Vanilla fudge cake", d: "A rich little celebration, any day.", p: 48, img: "vanilla-fudge-cake.webp" },
   { id: "rolls", c: "roll", n: "Cinnamon rolls", d: "Soft swirls with a sweet vanilla finish.", p: 18, img: "cinnamon-rolls.webp" }
 ];
+// Fill in each product: video (e.g. "assets/videos/rolls.mp4"), photos (step images), weight, ingredients, steps, about
+var extra = {
+  "cookies": { video: "", photos: [], weight: "", ingredients: [], steps: [], about: "" },
+  "fudge-cake": { video: "", photos: [], weight: "", ingredients: [], steps: [], about: "" },
+  "rolls": { video: "", photos: [], weight: "", ingredients: [], steps: [], about: "" }
+};
 function $(s) { return document.querySelector(s); }
 function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
-function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
 var cart = load("sg-cart", {}), wish = load("sg-wish", []);
 function find(id) { return items.filter(function (i) { return i.id === id; })[0]; }
 function count() { $("#count").textContent = items.reduce(function (t, i) { return t + (cart[i.id] || 0); }, 0); }
@@ -23,14 +29,19 @@ function grid() {
   var list = box.dataset.page === "wishlist" ? items.filter(function (i) { return wish.indexOf(i.id) > -1; }) : items;
   box.innerHTML = list.map(card).join("") || '<p>Nothing saved yet. <a class="link" href="shop.html">Browse bakes</a></p>';
 }
+var drawer = document.createElement("dialog");
+drawer.className = "drawer"; drawer.setAttribute("aria-label", "Your cart");
+drawer.innerHTML = '<div class="awn-wrap" aria-hidden="true"><div class="awn"></div></div><div class="drawer-head"><h2>Your cart</h2><button type="button" class="icon" data-close aria-label="Close">✕</button></div><div id="cart-list"></div>';
+document.body.appendChild(drawer);
+drawer.addEventListener("click", function (e) { if (e.target === drawer || e.target.closest("[data-close]")) drawer.close(); });
+var trash = '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
 function cartView() {
-  var el = $("#cart-list"); if (!el) return;
   var total = 0;
   var rows = items.filter(function (i) { return cart[i.id]; }).map(function (i) {
     total += i.p * cart[i.id];
-    return '<div class="row">' + photo(i) + '<div><h3>' + i.n + '</h3>$' + i.p + '</div><div class="qty"><button type="button" class="icon" data-step="-1" data-id="' + i.id + '" aria-label="Less">−</button>' + cart[i.id] + '<button type="button" class="icon" data-step="1" data-id="' + i.id + '" aria-label="More">+</button><button type="button" class="link" data-remove="' + i.id + '">Remove</button></div></div>';
+    return '<div class="row">' + photo(i) + '<div><h3>' + i.n + '</h3>$' + i.p + '</div><div class="qty"><button type="button" class="icon" data-step="-1" data-id="' + i.id + '" aria-label="Less">−</button>' + cart[i.id] + '<button type="button" class="icon" data-step="1" data-id="' + i.id + '" aria-label="More">+</button><button type="button" class="icon" data-remove="' + i.id + '" aria-label="Remove">' + trash + '</button></div></div>';
   }).join("");
-  el.innerHTML = rows ? rows + '<p class="total">Total: $' + total + '</p><a class="btn" href="checkout.html">Checkout</a>' : '<p>Your cart is empty. <a class="link" href="shop.html">Browse bakes</a></p>';
+  $("#cart-list").innerHTML = rows ? rows + '<p class="total">Total: $' + total + '</p><a class="btn" href="' + pages + 'checkout.html">Checkout</a>' : '<div class="empty"><img src="' + root + 'assets/images/empty-box.png" alt=""><p>Your cart is empty.</p><a class="btn" href="' + pages + 'shop.html">Browse bakes</a></div>';
 }
 var summary = $("#summary");
 function summaryView() {
@@ -46,7 +57,17 @@ if (summary) summaryView();
 var detail = $("#detail");
 if (detail) {
   var it = find(new URLSearchParams(location.search).get("id"));
-  detail.innerHTML = it ? '<div class="detail"><div class="ph">' + photo(it) + '</div><div><h1>' + it.n + '</h1><p>' + it.d + '</p><p class="total">$' + it.p + '</p><button type="button" class="btn" data-add="' + it.id + '">Add to cart</button></div></div>' : '<p>Product not found. <a class="link" href="shop.html">Back to shop</a></p>';
+  if (!it) detail.innerHTML = '<p>Product not found. <a class="link" href="shop.html">Back to shop</a></p>';
+  else {
+    var x = extra[it.id];
+    var soon = function (t) { return '<div class="slot">' + t + ' coming soon</div>'; };
+    var list = function (tag, a, t) { return a.length ? "<" + tag + ">" + a.map(function (v) { return "<li>" + v + "</li>"; }).join("") + "</" + tag + ">" : soon(t); };
+    detail.innerHTML = '<div class="detail"><div class="ph">' + photo(it) + '</div><div><h1>' + it.n + '</h1><p>' + it.d + '</p><p>Weight: ' + (x.weight || "to be added") + '</p><p class="total">$' + it.p + '</p><button type="button" class="btn" data-add="' + it.id + '">Add to cart</button></div></div>' +
+      '<div class="info"><h2>About this bake</h2>' + (x.about ? "<p>" + x.about + "</p>" : soon("Description")) +
+      '<h2>Watch it being made</h2>' + (x.video ? '<video controls playsinline preload="metadata" src="' + root + x.video + '"></video>' : soon("Video")) +
+      '<h2>Step by step</h2><div class="steps">' + (x.photos.length ? x.photos.map(function (p, n) { return '<img src="' + root + p + '" alt="Step ' + (n + 1) + '">'; }).join("") : soon("Step 1 photo") + soon("Step 2 photo") + soon("Step 3 photo")) + '</div>' +
+      '<h2>Ingredients</h2>' + list("ul", x.ingredients, "Ingredients") + '<h2>Method</h2>' + list("ol", x.steps, "Recipe") + '</div>';
+  }
 }
 document.addEventListener("click", function (e) {
   var b = e.target.closest("button"); if (!b) return;
@@ -57,7 +78,7 @@ document.addEventListener("click", function (e) {
   if (d.wish) { var at = wish.indexOf(d.wish); if (at > -1) wish.splice(at, 1); else wish.push(d.wish); save("sg-wish", wish); b.setAttribute("aria-pressed", at < 0); if (box && box.dataset.page === "wishlist") grid(); }
   if (d.add || d.step || d.remove) { save("sg-cart", cart); count(); cartView(); }
 });
-$("#cart").addEventListener("click", function () { location.href = pages + "cart.html"; });
+$("#cart").addEventListener("click", function () { drawer.showModal(); });
 $('[aria-label="Wishlist"]').addEventListener("click", function () { location.href = pages + "wishlist.html"; });
 var search = $('[aria-label="Search"]');
 search.classList.remove("hide-sm");
