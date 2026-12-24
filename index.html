@@ -8,7 +8,6 @@
   <meta name="claude:search"
     content="Homepage concept for Sugerella, a fictional homemade bakery shop. Shows a hero, featured chocolate cookies, fudge cake and cinnamon rolls with add-to-cart and wishlist buttons, and a short brand note. Light Cinderella-blue and cream look with chocolate-brown lettering and borders, and storefront-style scalloped awnings above each product card.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="shortcut icon" href="assets/icons/favicon.ico" type="image/x-icon">
@@ -18,7 +17,7 @@
     rel="stylesheet">
 </head>
 
-<body data-root="../">
+<body>
   <div class="bar">Freshly baked in small batches ✦ Made with love, always</div>
   <header>
     <div class="wrap nav">
@@ -26,9 +25,9 @@
           viewBox="0 0 24 24">
           <path d="M4 7h16M4 12h16M4 17h16" />
         </svg></button>
-      <a class="logo" href="index.html"><img src="assets/images/logo.png" alt="sugerella, homemade bakery"></a>
-      <nav class="menu" id="menu" aria-label="Main"><a href="#bakes">Shop</a><a href="#bakes">Cakes</a><a
-          href="#bakes">Cookies</a><a href="pages/our-story.html">Our Story</a></nav>
+      <a class="logo" href="#top"><img src="assets/images/logo.webp" alt="sugerella, homemade bakery"></a>
+      <nav class="menu" id="menu" aria-label="Main"><a href="pages/shop.html">Shop</a><a href="pages/shop.html?cat=cake">Cakes</a><a
+          href="pages/shop.html?cat=cookie">Cookies</a><a href="pages/our-story.html">Our Story</a></nav>
       <div class="tools">
         <button type="button" class="icon hide-sm" aria-label="Search"><svg viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="7" />
@@ -37,12 +36,12 @@
         <button type="button" class="icon" id="account" aria-label="Sign in"><svg viewBox="0 0 24 24">
             <circle cx="12" cy="8" r="4" />
             <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" />
-          </svg></button>
+          </svg></svg></button>
         <button type="button" class="icon" aria-label="Wishlist"><svg viewBox="0 0 24 24">
             <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
           </svg></button>
-        <button type="button" class="btn cart" id="cart" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer"
-          aria-controls="cartDrawer" aria-label="Open Shopping cart">Cart (<span id="count">0</span>)</button>
+        <button type="button" class="btn cart" id="cart" aria-label="Shopping cart">Cart (<span
+            id="count">0</span>)</button>
       </div>
     </div>
   </header>
@@ -54,7 +53,7 @@
           <h1>Something sweet, made at home.</h1>
           <p class="lead">Chocolate-rich cookies, cakes and rolls worth slowing down for. Made fresh in small batches,
             just for you.</p>
-          <div class="cta-row"><a class="btn" href="#bakes">Shop the bakes</a><a class="btn ghost" href="#story">Our
+          <div class="cta-row"><a class="btn" href="pages/shop.html">Shop the bakes</a><a class="btn ghost" href="#story">Our
               story</a></div>
           <p class="sig">Baked with love. Shared with joy.</p>
         </div>
@@ -73,7 +72,7 @@
           <div>
             <p class="eyebrow">From our home kitchen</p>
             <h2>Fresh from the oven</h2>
-          </div><a class="link" href="#bakes">View all</a>
+          </div><a class="link" href="pages/shop.html">View all</a>
         </div>
         <div class="grid" id="products"></div>
       </div>
@@ -100,23 +99,21 @@
     <div class="wrap">
       <div class="fgrid">
         <div class="logo logo-footer">
-          <img src="assets/images/logo.png" alt="sugerella, homemade bakery">
+          <img src="assets/images/logo.webp" alt="sugerella, homemade bakery">
         </div>
         <div>
           <h4>Explore</h4>
           <ul>
-            <li><a href="#bakes">Shop all</a></li>
-            <li><a href="#bakes">Cakes</a></li>
-            <li><a href="#bakes">Cookies</a></li>
+            <li><a href="pages/shop.html">Shop all</a></li>
+            <li><a href="pages/shop.html?cat=cake">Cakes</a></li>
+            <li><a href="pages/shop.html?cat=cookie">Cookies</a></li>
             <li><a href="pages/our-story.html">Our story</a></li>
           </ul>
         </div>
         <div>
           <h4>Say hello</h4>
           <ul>
-            <li><a href="#top">Instagram</a></li>
-            <li><a href="#top">Email</a></li>
-            <li><a href="#top">Custom orders</a></li>
+            <li><a href="pages/contact.html">Custom orders</a></li>
           </ul>
         </div>
       </div>
@@ -124,7 +121,7 @@
     </div>
   </footer>
 
-  <dialog class="login-modal" id="login" aria-labelledby="login-title">
+  <dialog class="modal" id="login" aria-labelledby="login-title">
     <button type="button" class="icon modal-x" id="login-close" aria-label="close"><svg viewBox="0 0 24 24">
         <path d="M6 6l12 12M18 6L6 18" />
       </svg></svg></button>
@@ -136,14 +133,14 @@
         <input id="login-email" type="email" name="email" autocomplete="email" required>
         <label for="login-password">Password</label>
         <input id="login-password" type="password" name="password" autocomplete="current-password" required>
-        <a class="link" href="#">Forgot password?</a>
+        <a class="link" href="pages/forgot.html">Forgot password?</a>
         <button type="submit" class="btn">Sign in</button>
       </form>
-      <p class="switch">New here? <button type="button" class="link" data-view="register">Creat an account</button></p>
+      <p class="switch">New here? <button type="button" class="link" data-view="register">Create an account</button></p>
     </div>
     <div id="view-register" hidden>
       <p class="eyebrow">Join us</p>
-      <h2>Creat an account</h2>
+      <h2>Create an account</h2>
       <form class="form" id="register-form">
         <label for="reg-name">Name</label>
         <input id="reg-name" type="text" name="name" autocomplete="name" required>
@@ -151,7 +148,7 @@
         <input id="reg-email" type="email" name="email" autocomplete="email" required>
         <label for="reg-password">Password (8+ characters)</label>
         <input id="reg-password" type="password" name="password" autocomplete="new-password" minlength="8" required>
-        <button type="submit" class="btn">Creat account</button>
+        <button type="submit" class="btn">Create account</button>
       </form>
       <p class="switch">Already have an account? <button type="button" class="link" data-view="login">Sign in</button>
       </p>
@@ -159,45 +156,6 @@
     </div>
   </dialog>
 
-  <div class="offcanvas offcanvas-end cart-drawer" tabindex="-1" id="cartDrawer" aria-label="cartDrawerTitle">
-    <div class="offcanvas-header">
-      <div class="awn-wrap cart-awn" aria-hidden="true">
-        <div class="awn"></div>
-      </div>
-      <h2 class="offcanvas-title" id="cartDrawerTitle">Your cart</h2>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close cart"></button>
-    </div>
-    <div class="offcanvas-body">
-      <div class="cart-empty" id="cartEmpty">
-        <img src="assets/images/empty-box.png" alt="empty cart" width="200" height="200">
-        <p class="cart-empty-title">Your cart is empty</p>
-        <p class="cart-empty-text">Fresh bakes are waiting for you.</p>
-        <button type="button" class="btn" data-bs-dismiss="offcanvas">Start shopping</button>
-      </div>
-      <ul class="cart-list list-unstyled" id="cartList"></ul>
-    </div>
-    <div class="cart-footer d-none" id="cartFooter">
-      <div class="cart-total d-flex justify-content-between">
-        <span>Total</span><strong id="cartTotal">$0</strong>
-      </div>
-      <p class="cart-note">Shipping is calculated at checkout.</p>
-      <button type="button" class="btn w-100">Checkout</button>
-    </div>
-  </div>
-<div class="offcanvas offcanvas-top search-drawer" tabindex="-1" id="searchDrawer" aria-labelledby="searchTitle">
-  <div class="offcanvas-header">
-    <h2 class="offcanvas-title" id="searchTitle">Search our bakes</h2>
-    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close search"></button>
-  </div>
-  <div class="offcanvas-body">
-    <label for="searchInput" class="visually-hidden">Search products</label>
-    <input type="search" class="form-control search-input" id="searchInput"
-           placeholder="Search cakes, cookies, pages…" autocomplete="off">
-    <p class="search-status" id="searchStatus" aria-live="polite"></p>
-    <ul class="search-results list-unstyled" id="searchResults"></ul>
-  </div>
-</div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
   <script src="js/script.js" defer></script>
 </body>
 

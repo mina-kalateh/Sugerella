@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sugerella — Cart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="shortcut icon" href="../assets/icons/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&family=Pinyon+Script&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="bar">Freshly baked in small batches ✦ Made with love, always</div>
+  <header>
+    <div class="wrap nav">
+      <button type="button" class="icon burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg
+          viewBox="0 0 24 24">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg></button>
+      <a class="logo" href="../index.html"><img src="../assets/images/logo.webp" alt="sugerella, homemade bakery"></a>
+      <nav class="menu" id="menu" aria-label="Main"><a href="shop.html">Shop</a><a href="shop.html?cat=cake">Cakes</a><a
+          href="shop.html?cat=cookie">Cookies</a><a href="our-story.html">Our Story</a></nav>
+      <div class="tools">
+        <button type="button" class="icon hide-sm" aria-label="Search"><svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg></button>
+        <button type="button" class="icon" id="account" aria-label="Sign in"><svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" />
+          </svg></svg></button>
+        <button type="button" class="icon" aria-label="Wishlist"><svg viewBox="0 0 24 24">
+            <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+          </svg></button>
+        <button type="button" class="btn cart" id="cart" aria-label="Shopping cart">Cart (<span
+            id="count">0</span>)</button>
+      </div>
+    </div>
+  </header>
+  <main id="top"><section><div class="wrap"><h1>Your cart</h1><div id="cart-list"></div></div></section></main>
+  <footer>
+    <div class="wrap">
+      <div class="fgrid">
+        <div class="logo logo-footer">
+          <img src="../assets/images/logo.webp" alt="sugerella, homemade bakery">
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="shop.html">Shop all</a></li>
+            <li><a href="shop.html?cat=cake">Cakes</a></li>
+            <li><a href="shop.html?cat=cookie">Cookies</a></li>
+            <li><a href="our-story.html">Our story</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Say hello</h4>
+          <ul>
+            <li><a href="contact.html">Custom orders</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">© 2026 Sugerella · Homemade bakery · Portfolio concept; products and prices are samples</div>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="login" aria-labelledby="login-title">
+    <button type="button" class="icon modal-x" id="login-close" aria-label="close"><svg viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg></svg></button>
+    <div id="view-login">
+      <p class="eyebrow">Welcome back</p>
+      <h2 id="login-title">Sign in</h2>
+      <form class="form" id="login-form">
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" name="email" autocomplete="email" required>
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" name="password" autocomplete="current-password" required>
+        <a class="link" href="forgot.html">Forgot password?</a>
+        <button type="submit" class="btn">Sign in</button>
+      </form>
+      <p class="switch">New here? <button type="button" class="link" data-view="register">Create an account</button></p>
+    </div>
+    <div id="view-register" hidden>
+      <p class="eyebrow">Join us</p>
+      <h2>Create an account</h2>
+      <form class="form" id="register-form">
+        <label for="reg-name">Name</label>
+        <input id="reg-name" type="text" name="name" autocomplete="name" required>
+        <label for="reg-email">Email</label>
+        <input id="reg-email" type="email" name="email" autocomplete="email" required>
+        <label for="reg-password">Password (8+ characters)</label>
+        <input id="reg-password" type="password" name="password" autocomplete="new-password" minlength="8" required>
+        <button type="submit" class="btn">Create account</button>
+      </form>
+      <p class="switch">Already have an account? <button type="button" class="link" data-view="login">Sign in</button>
+      </p>
+
+    </div>
+  </dialog>
+
+  <script src="../js/script.js" defer></script>
+</body>
+
+</html>

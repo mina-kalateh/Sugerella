@@ -25,9 +25,9 @@
                     viewBox="0 0 24 24">
                     <path d="M4 7h16M4 12h16M4 17h16" />
                 </svg></button>
-            <a class="logo" href="../index.html"><img src="../assets/images/logo.png" alt="sugerella, homemade bakery"></a>
-            <nav class="menu" id="menu" aria-label="Main"><a href="#bakes">Shop</a><a href="#bakes">Cakes</a><a
-                    href="#bakes">Cookies</a><a href="pages/our-story.html">Our Story</a></nav>
+            <a class="logo" href="../index.html"><img src="../assets/images/logo.webp" alt="sugerella, homemade bakery"></a>
+            <nav class="menu" id="menu" aria-label="Main"><a href="shop.html">Shop</a><a href="shop.html?cat=cake">Cakes</a><a
+          href="shop.html?cat=cookie">Cookies</a><a href="our-story.html">Our Story</a></nav>
             <div class="tools">
                 <button type="button" class="icon hide-sm" aria-label="Search"><svg viewBox="0 0 24 24">
                         <circle cx="11" cy="11" r="7" />
@@ -50,15 +50,15 @@
         <section class="story-hero">
             <div class="story-wrap">
                 <p class="eyebrow">Our story</p>
-                <h1>A little Suger, A little Cinderella, A lot of Love.</h1>
+                <h1>A little Sugar, A little Cinderella, A lot of Love.</h1>
                 <img src="../assets/images/story-hero.webp" alt="sugerella homemade bakery">
             </div>
         </section>
         <section class="story-beginning">
             <div class="story-wrap">
-                <h2>Where sweetness come to life</h2>
+                <h2>Where sweetness comes to life</h2>
                 <p>Behind every cake, cookie and cinnamon roll, there's a little process worth loving.</p>
-                <img src="../assets/images/story-beginning.webp" alt="preparing homemade cake better">
+                <img src="../assets/images/story-beginning.webp" alt="preparing homemade cake batter">
             </div>
         </section>
         <section class="story-philosophy">
@@ -66,9 +66,7 @@
                 <h2>Made by hand, Made with heart</h2>
                 <p>We love the little details: the soft texture of a freshly baked cake, the rich taste of chocolate and
                     the warm scent of cinnamon.</p>
-                <img src="../assets/images/story-philosophy.webp" alt="decorating a chocolate cake">
-                <img src="../assets/images/story-philosophy1.webp" alt="decorating a chocolate cake">
-
+                    <img src="../assets/images/story-philosophy.webp" alt="decorating a chocolate cake">
             </div>
         </section>
         <section class="story-ending">
@@ -76,7 +74,7 @@
                 <h2>A little sweetness goes a long way</h2>
                 <p>From our kitchen to your table, we hope every Sugerella treat brings a little happiness to your day
                 </p>
-                <a href="../index.html">Shop our bakes</a>
+                <a href="shop.html">Shop our bakes</a>
             </div>
         </section>
     </main>
@@ -85,23 +83,21 @@
         <div class="wrap">
             <div class="fgrid">
                 <div class="logo logo-footer">
-                    <img src="../assets/images/logo.png" alt="sugerella, homemade bakery">
+                    <img src="../assets/images/logo.webp" alt="sugerella, homemade bakery">
                 </div>
                 <div>
                     <h4>Explore</h4>
                     <ul>
-                        <li><a href="#bakes">Shop all</a></li>
-                        <li><a href="#bakes">Cakes</a></li>
-                        <li><a href="#bakes">Cookies</a></li>
-                        <li><a href="pages/our-story.html">Our story</a></li>
+                        <li><a href="shop.html">Shop all</a></li>
+                        <li><a href="shop.html?cat=cake">Cakes</a></li>
+                        <li><a href="shop.html?cat=cookie">Cookies</a></li>
+                        <li><a href="our-story.html">Our story</a></li>
                     </ul>
                 </div>
                 <div>
                     <h4>Say hello</h4>
                     <ul>
-                        <li><a href="#top">Instagram</a></li>
-                        <li><a href="#top">Email</a></li>
-                        <li><a href="#top">Custom orders</a></li>
+                        <li><a href="contact.html">Custom orders</a></li>
                     </ul>
                 </div>
             </div>
@@ -110,7 +106,7 @@
         </div>
     </footer>
 
-    <dialog class="login-modal" id="login" aria-labelledby="login-title">
+    <dialog class="modal" id="login" aria-labelledby="login-title">
         <button type="button" class="icon modal-x" id="login-close" aria-label="close"><svg viewBox="0 0 24 24">
                 <path d="M6 6l12 12M18 6L6 18" />
             </svg></svg></button>
@@ -122,15 +118,15 @@
                 <input id="login-email" type="email" name="email" autocomplete="email" required>
                 <label for="login-password">Password</label>
                 <input id="login-password" type="password" name="password" autocomplete="current-password" required>
-                <a class="link" href="#">Forgot password?</a>
+                <a class="link" href="forgot.html">Forgot password?</a>
                 <button type="submit" class="btn">Sign in</button>
             </form>
-            <p class="switch">New here? <button type="button" class="link" data-view="register">Creat an
+            <p class="switch">New here? <button type="button" class="link" data-view="register">Create an
                     account</button></p>
         </div>
         <div id="view-register" hidden>
             <p class="eyebrow">Join us</p>
-            <h2>Creat an account</h2>
+            <h2>Create an account</h2>
             <form class="form" id="register-form">
                 <label for="reg-name">Name</label>
                 <input id="reg-name" type="text" name="name" autocomplete="name" required>
@@ -139,7 +135,7 @@
                 <label for="reg-password">Password (8+ characters)</label>
                 <input id="reg-password" type="password" name="password" autocomplete="new-password" minlength="8"
                     required>
-                <button type="submit" class="btn">Creat account</button>
+                <button type="submit" class="btn">Create account</button>
             </form>
             <p class="switch">Already have an account? <button type="button" class="link" data-view="login">Sign
                     in</button>
