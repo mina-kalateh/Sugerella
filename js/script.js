@@ -14,9 +14,9 @@ var items = [
   {id:"walnut-brownie-bites",c:"cake",n:"Walnut Brownie Bites",d:"Fudgy and rich",p:87,img:"walnut-brownie-bites.webp"},
   {id:"vanilla-cupcakes",c:"cake",n:"Vanilla Cupcakes",d:"Fluffy vanilla sponge topped with silky buttercream",p:20,img:"vanilla-cupcakes.webp"}
 ];
-// Fill in each product: video (e.g. "assets/videos/rolls.mp4"), photos (step images), weight, ingredients, steps, about
+
 var extra = {
-  "cookies": { video: "", photos: ["assets/images/cookies-step1.webp","assets/images/cookies-step2.webp","assets/images/cookies-step3.webp"], weight: "6 cookies, about 360 g", ingredients: ["Wheat flour", "Butter", "Brown sugar", "White sugar", "Eggs", "Dark chocolate chunks", "Vanilla extract", "Baking soda", "Salt"], steps: [
+  "cookies": { video: "assets/videos/cookies.mp4", photos: ["assets/images/cookies-step1.webp","assets/images/cookies-step2.webp","assets/images/cookies-step3.webp"], weight: "6 cookies, about 360 g", ingredients: ["Wheat flour", "Butter", "Brown sugar", "White sugar", "Eggs", "Dark chocolate chunks", "Vanilla extract", "Baking soda", "Salt"], steps: [
   "Cream the softened butter with both sugars until light and fluffy.",
   "Add the eggs and vanilla, then mix well.",
   "Fold in the flour, baking soda and salt until just combined.",

@@ -981,3 +981,11 @@ main>section:first-child {
 main>#bakes:first-child {
     border-top: 0;
 }
+
+.info h2{
+    margin:48px 0 20px;
+}
+
+.info h2:first-child{
+    margin-top:0;
+}
