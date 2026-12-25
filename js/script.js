@@ -3,13 +3,30 @@ var root = inPages ? "../" : "", pages = inPages ? "" : "pages/";
 var items = [
   { id: "cookies", c: "cookie", n: "Chocolate chunk cookies", d: "Crisp edges, soft centres, generous chocolate.", p: 14, img: "chocolate-chunk-cookie.webp" },
   { id: "fudge-cake", c: "cake", n: "Vanilla fudge cake", d: "A rich little celebration, any day.", p: 48, img: "vanilla-fudge-cake.webp" },
-  { id: "rolls", c: "roll", n: "Cinnamon rolls", d: "Soft swirls with a sweet vanilla finish.", p: 18, img: "cinnamon-rolls.webp" }
+  { id: "rolls", c: "roll", n: "Cinnamon rolls", d: "Soft swirls with a sweet vanilla finish.", p: 18, img: "cinnamon-rolls.webp" },
+  {id:"blueberry-vanilla-scones",c:"cookies",n:"Blueberry Vanilla Scones",d:"Buttery, crumbly with bursts of juicy blueberries",p:25,img:"blueberry-vanilla-scones.webp"},
+  {id:"butter-cookies",c:"cookies",n:"Butter Cookies",d:"Crips, buttery bites ith a delicate sweetness",p:30,img:"butter-cookies.webp"},
+  {id:"butter-croissants",c:"roll",n:"Butter Croissants",d:"Golden, flaky layers, baked to buttery perfection",p:50,img:"butter-croissants.webp"},
+  {id:"pastel-macarons",c:"roll",n:"Pastel Macarons",d:"Delicate shells, soft fillings, and a little sweetness",p:12,img:"pastel-macarons.webp"},
+  {id:"mini-fruit-tarts",c:"cake",n:"Mini Fruit Tarts",d:"Buttery pastry filled with vanilla cream and fresh fruit",p:120,img:"mini-fruit-tarts.webp"},
+  {id:"french-madeleines",c:"cake",n:"French Madeleines",d:"Soft buttery sponge with a golden shell",p:45,img:"french-madeleines.webp"},
+  {id:"fruit-danish-pastries",c:"roll",n:"Fruit Danish Pastries",d:"Flaky golden pastry with cream vanilla and fresh fruit",p:26,img:"fruit-danish-pastries.webp"},
+  {id:"walnut-brownie-bites",c:"cake",n:"Walnut Brownie Bites",d:"Fudgy and rich",p:87,img:"walnut-brownie-bites.webp"},
+  {id:"vanilla-cupcakes",c:"cake",n:"Vanilla Cupcakes",d:"Fluffy vanilla sponge topped with silky buttercream",p:20,img:"vanilla-cupcakes.webp"}
 ];
 // Fill in each product: video (e.g. "assets/videos/rolls.mp4"), photos (step images), weight, ingredients, steps, about
 var extra = {
-  "cookies": { video: "", photos: [], weight: "", ingredients: [], steps: [], about: "" },
+  "cookies": { video: "", photos: ["assets/images/cookies-step1.webp","assets/images/cookies-step2.webp","assets/images/cookies-step3.webp"], weight: "6 cookies, about 360 g", ingredients: ["Wheat flour", "Butter", "Brown sugar", "White sugar", "Eggs", "Dark chocolate chunks", "Vanilla extract", "Baking soda", "Salt"], steps: [
+  "Cream the softened butter with both sugars until light and fluffy.",
+  "Add the eggs and vanilla, then mix well.",
+  "Fold in the flour, baking soda and salt until just combined.",
+  "Stir in the chocolate chunks and chill the dough for 30 minutes.",
+  "Scoop onto a lined tray and bake at 180°C for 10–12 minutes.",
+  "Cool on the tray for 10 minutes before serving."
+], about: "Our chocolate chunk cookies are baked in small batches, with crisp golden edges and soft, chewy centres. Generous chunks of chocolate melt into every bite. They are perfect with a cup of coffee, a glass of milk, or as a little gift for someone sweet." },
   "fudge-cake": { video: "", photos: [], weight: "", ingredients: [], steps: [], about: "" },
-  "rolls": { video: "", photos: [], weight: "", ingredients: [], steps: [], about: "" }
+  "rolls": { video: "", photos: [], weight: "", ingredients: [], steps: [], about: "" },
+  "blueberry-vanilla-scones":{video:"",photos: [], weight: "", ingredients: [], steps: [], about: ""}
 };
 function $(s) { return document.querySelector(s); }
 function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
@@ -26,7 +43,10 @@ function card(i) {
 var box = $("#products");
 function grid() {
   if (!box) return;
-  var list = box.dataset.page === "wishlist" ? items.filter(function (i) { return wish.indexOf(i.id) > -1; }) : items;
+  var page = box.dataset.page;
+  var list = items;
+  if (page === "wishlist") list = items.filter(function (i) { return wish.indexOf(i.id) > -1; });
+  if (!page) list = items.slice(0, 4);
   box.innerHTML = list.map(card).join("") || '<p>Nothing saved yet. <a class="link" href="shop.html">Browse bakes</a></p>';
 }
 var drawer = document.createElement("dialog");
