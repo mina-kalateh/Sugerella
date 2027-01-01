@@ -4,29 +4,116 @@ var items = [
   { id: "cookies", c: "cookie", n: "Chocolate chunk cookies", d: "Crisp edges, soft centres, generous chocolate.", p: 14, img: "chocolate-chunk-cookie.webp" },
   { id: "fudge-cake", c: "cake", n: "Vanilla fudge cake", d: "A rich little celebration, any day.", p: 48, img: "vanilla-fudge-cake.webp" },
   { id: "rolls", c: "roll", n: "Cinnamon rolls", d: "Soft swirls with a sweet vanilla finish.", p: 18, img: "cinnamon-rolls.webp" },
-  {id:"blueberry-vanilla-scones",c:"cookies",n:"Blueberry Vanilla Scones",d:"Buttery, crumbly with bursts of juicy blueberries",p:25,img:"blueberry-vanilla-scones.webp"},
-  {id:"butter-cookies",c:"cookies",n:"Butter Cookies",d:"Crips, buttery bites ith a delicate sweetness",p:30,img:"butter-cookies.webp"},
-  {id:"butter-croissants",c:"roll",n:"Butter Croissants",d:"Golden, flaky layers, baked to buttery perfection",p:50,img:"butter-croissants.webp"},
-  {id:"pastel-macarons",c:"roll",n:"Pastel Macarons",d:"Delicate shells, soft fillings, and a little sweetness",p:12,img:"pastel-macarons.webp"},
-  {id:"mini-fruit-tarts",c:"cake",n:"Mini Fruit Tarts",d:"Buttery pastry filled with vanilla cream and fresh fruit",p:120,img:"mini-fruit-tarts.webp"},
-  {id:"french-madeleines",c:"cake",n:"French Madeleines",d:"Soft buttery sponge with a golden shell",p:45,img:"french-madeleines.webp"},
-  {id:"fruit-danish-pastries",c:"roll",n:"Fruit Danish Pastries",d:"Flaky golden pastry with cream vanilla and fresh fruit",p:26,img:"fruit-danish-pastries.webp"},
-  {id:"walnut-brownie-bites",c:"cake",n:"Walnut Brownie Bites",d:"Fudgy and rich",p:87,img:"walnut-brownie-bites.webp"},
-  {id:"vanilla-cupcakes",c:"cake",n:"Vanilla Cupcakes",d:"Fluffy vanilla sponge topped with silky buttercream",p:20,img:"vanilla-cupcakes.webp"}
+  { id: "blueberry-vanilla-scones", c: "cookies", n: "Blueberry Vanilla Scones", d: "Buttery, crumbly with bursts of juicy blueberries", p: 25, img: "blueberry-vanilla-scones.webp" },
+  { id: "butter-cookies", c: "cookies", n: "Butter Cookies", d: "Crips, buttery bites ith a delicate sweetness", p: 30, img: "butter-cookies.webp" },
+  { id: "butter-croissants", c: "roll", n: "Butter Croissants", d: "Golden, flaky layers, baked to buttery perfection", p: 50, img: "butter-croissants.webp" },
+  { id: "pastel-macarons", c: "roll", n: "Pastel Macarons", d: "Delicate shells, soft fillings, and a little sweetness", p: 12, img: "pastel-macarons.webp" },
+  { id: "mini-fruit-tarts", c: "cake", n: "Mini Fruit Tarts", d: "Buttery pastry filled with vanilla cream and fresh fruit", p: 120, img: "mini-fruit-tarts.webp" },
+  { id: "french-madeleines", c: "cake", n: "French Madeleines", d: "Soft buttery sponge with a golden shell", p: 45, img: "french-madeleines.webp" },
+  { id: "fruit-danish-pastries", c: "roll", n: "Fruit Danish Pastries", d: "Flaky golden pastry with cream vanilla and fresh fruit", p: 26, img: "fruit-danish-pastries.webp" },
+  { id: "walnut-brownie-bites", c: "cake", n: "Walnut Brownie Bites", d: "Fudgy and rich", p: 87, img: "walnut-brownie-bites.webp" },
+  { id: "vanilla-cupcakes", c: "cake", n: "Vanilla Cupcakes", d: "Fluffy vanilla sponge topped with silky buttercream", p: 20, img: "vanilla-cupcakes.webp" }
 ];
 
 var extra = {
-  "cookies": { video: "assets/videos/cookies.mp4", photos: ["assets/images/cookies-step1.webp","assets/images/cookies-step2.webp","assets/images/cookies-step3.webp"], weight: "6 cookies, about 360 g", ingredients: ["Wheat flour", "Butter", "Brown sugar", "White sugar", "Eggs", "Dark chocolate chunks", "Vanilla extract", "Baking soda", "Salt"], steps: [
-  "Cream the softened butter with both sugars until light and fluffy.",
-  "Add the eggs and vanilla, then mix well.",
-  "Fold in the flour, baking soda and salt until just combined.",
-  "Stir in the chocolate chunks and chill the dough for 30 minutes.",
-  "Scoop onto a lined tray and bake at 180°C for 10–12 minutes.",
-  "Cool on the tray for 10 minutes before serving."
-], about: "Our chocolate chunk cookies are baked in small batches, with crisp golden edges and soft, chewy centres. Generous chunks of chocolate melt into every bite. They are perfect with a cup of coffee, a glass of milk, or as a little gift for someone sweet." },
-  "fudge-cake": { video: "", photos: [], weight: "", ingredients: [], steps: [], about: "" },
-  "rolls": { video: "", photos: [], weight: "", ingredients: [], steps: [], about: "" },
-  "blueberry-vanilla-scones":{video:"",photos: [], weight: "", ingredients: [], steps: [], about: ""}
+  "cookies": {
+    video: "assets/videos/cookies.mp4", photos: ["assets/images/cookies-step1.webp", "assets/images/cookies-step2.webp", "assets/images/cookies-step3.webp"], weight: "6 cookies, about 360 g", ingredients: ["Wheat flour", "Butter", "Brown sugar", "White sugar", "Eggs", "Dark chocolate chunks", "Vanilla extract", "Baking soda", "Salt"], steps: [
+      "Cream the softened butter with both sugars until light and fluffy.",
+      "Add the eggs and vanilla, then mix well.",
+      "Fold in the flour, baking soda and salt until just combined.",
+      "Stir in the chocolate chunks and chill the dough for 30 minutes.",
+      "Scoop onto a lined tray and bake at 180°C for 10–12 minutes.",
+      "Cool on the tray for 10 minutes before serving."
+    ], about: "Our chocolate chunk cookies are baked in small batches, with crisp golden edges and soft, chewy centres. Generous chunks of chocolate melt into every bite. They are perfect with a cup of coffee, a glass of milk, or as a little gift for someone sweet."
+  },
+  "fudge-cake": {
+    video: "assets/videos/vanilla-fudge-cake.mp4", photos: ["assets/images/fudge-cake-1.webp", "assets/images/fudge-cake-2.webp", "assets/images/fudge-cake-3.webp"], weight: "About 1 kg, serves 8-10", ingredients: ["Wheat flour", "Suger", "Butter", "Eggs", "Whole milk", "Vanilla extract", "Baking powder", "Salt", "Vanilla fudage frosting (butter, brown suger, cream, icing suger, vanilla"], steps: ["Preheat the oven to 175°C and line a round cake tin.",
+      "Cream the butter and sugar until pale and fluffy.",
+      "Add the eggs one at a time, then the vanilla.",
+      "Fold in the flour, baking powder and salt, alternating with the milk.",
+      "Bake for 40–45 minutes, until a skewer comes out clean.",
+      "Cool completely on a wire rack.",
+      "Simmer the butter, brown sugar and cream, then whisk in icing sugar and vanilla.",
+      "Spread the fudge frosting over the cake and let it set."], about: "Our vanilla fudge cake is a soft, buttery sponge filled with real vanilla warmth and topped with smooth, creamy fudge frosting. Baked to order in small batches, it makes any day feel like a little celebration. Contains wheat, milk and eggs."
+  },
+  "rolls": {
+    video: "assets/videos/cinnamon-rolls.mp4", photos: ["assets/images/rolls-1.webp", "assets/images/rolls-2.webp", "assets/images/rolls-3.webp"], weight: "6 rolls, about 600 g", ingredients: ["Wheat flour", "Whole milk", "Butter", "Sugar", "Eggs", "Yeast", "Salt", "Brown sugar", "Cinnamon", "Vanilla icing (icing sugar, butter, milk, vanilla)"], steps: ["Warm the milk, stir in the yeast with a little sugar and let it foam.",
+      "Mix in the flour, eggs, butter and salt, then knead until smooth.",
+      "Let the dough rise until doubled, about 1 hour.",
+      "Roll it out and spread with butter, brown sugar and cinnamon.",
+      "Roll into a log and cut into 6 swirls.",
+      "Let the rolls rise for 30 minutes.",
+      "Bake at 180°C for 22–25 minutes, until golden.",
+      "Drizzle with vanilla icing while still warm."], about: "Our cinnamon rolls are soft, fluffy swirls filled with buttery brown sugar and warm cinnamon, finished with a sweet vanilla icing. Best enjoyed slightly warm. Contains wheat, milk and eggs."
+  },
+  "blueberry-vanilla-scones": {
+    video: "assets/videos/blueberry-vanilla-scones.mp4", photos: ["assets/images/blueberry-vanilla-scones-1.webp", "assets/images/blueberry-vanilla-scones-2.webp", "assets/images/blueberry-vanilla-scones-3.webp"], weight: "6 scones, about 480 g", ingredients: ["Wheat flour", "Cold butter", "Sugar", "Baking powder", "Salt", "Eggs", "Cream", "Vanilla extract", "Blueberries"], steps: ["Preheat the oven to 200°C and line a baking tray.",
+      "Whisk the flour, sugar, baking powder and salt.",
+      "Rub in the cold butter until the mixture looks like coarse crumbs.",
+      "Add the egg, cream and vanilla, then gently fold in the blueberries.",
+      "Pat into a round and cut into 6 wedges.",
+      "Bake for 18–22 minutes, until golden."], about: "Our blueberry vanilla scones are buttery and tender, with golden tops and juicy blueberries in every bite. Lovely with tea, cream or a little jam. Contains wheat, milk and eggs."
+  },
+  "butter-cookies": {
+    video: "assets/videos/butter-cookies.mp4", photos: ["assets/images/butter-cookies-1.webp","assets/images/butter-cookies-2.webp","assets/images/butter-cookies-3.webp"],
+    weight: "About 250 g",
+    ingredients: ["Wheat flour", "Butter", "Icing sugar", "Eggs", "Vanilla extract", "Salt"],
+    steps: [
+      "Beat the softened butter and icing sugar until creamy.",
+      "Add the egg and vanilla.",
+      "Fold in the flour and salt.",
+      "Pipe swirls onto a lined tray and chill for 20 minutes.",
+      "Bake at 175°C for 12–15 minutes, until lightly golden."
+    ],
+    about: "Our butter cookies are crisp, delicate swirls with a rich buttery flavour that melts in your mouth. Perfect with tea or as a small gift. Contains wheat, milk and eggs."
+  },
+  "butter-croissants": {
+    video: "assets/videos/butter-croissants.mp4", photos: ["assets/images/butter-croissants-1.webp","assets/images/butter-croissants-2.webp","assets/images/butter-croissants-3.webp"],
+    weight: "4 croissants, about 300 g",
+    ingredients: ["Wheat flour", "Butter", "Whole milk", "Sugar", "Yeast", "Salt", "Egg (for glaze)"],
+    steps: [
+      "Mix the flour, milk, sugar, yeast and salt into a smooth dough, then chill.",
+      "Roll out the dough and wrap it around a flat block of cold butter.",
+      "Roll and fold three times, chilling between folds.",
+      "Roll thin, cut into triangles and shape the croissants.",
+      "Let them rise until puffy, about 2 hours.",
+      "Brush with egg and bake at 200°C for 18–20 minutes."
+    ],
+    about: "Our butter croissants are made slowly, layer by layer, for a crisp golden shell and a soft, airy centre. Best enjoyed fresh with coffee. Contains wheat, milk and eggs."
+  },
+  "pastel-macarons": {
+    video: "assets/videos/pastel-macarons.mp4", photos: [], weight: "12 macarons, about 240 g",
+    ingredients: ["Almond flour", "Icing sugar", "Egg whites", "Sugar", "Butter", "Vanilla", "Food colouring"],
+    steps: ["Sift the almond flour and icing sugar.", "Whisk the egg whites and sugar to stiff peaks.", "Fold together and pipe small rounds.", "Rest 30 minutes, then bake at 150°C for 15 minutes.", "Cool and sandwich with buttercream."],
+    about: "Delicate pastel shells with a soft, creamy centre. Contains almonds, milk and eggs."
+  },
+  "mini-fruit-tarts": {
+    video: "assets/videos/mini-fruit-tarts.mp4", photos: [], weight: "6 tarts, about 420 g",
+    ingredients: ["Wheat flour", "Butter", "Sugar", "Eggs", "Milk", "Cornflour", "Vanilla", "Fresh fruit"],
+    steps: ["Make the sweet pastry and chill it.", "Line the tart tins and bake at 180°C for 15 minutes.", "Cook the vanilla pastry cream and cool it.", "Fill the shells.", "Top with fresh fruit."],
+    about: "Little crisp tarts filled with vanilla cream and fresh fruit. Contains wheat, milk and eggs."
+  },
+  "french-madeleines": {
+    video: "assets/videos/french-madeleines.mp4", photos: [], weight: "12 madeleines, about 300 g",
+    ingredients: ["Wheat flour", "Butter", "Sugar", "Eggs", "Baking powder", "Lemon zest", "Salt"],
+    steps: ["Whisk the eggs and sugar.", "Fold in the flour, baking powder and salt.", "Add melted butter and lemon zest.", "Chill for 1 hour.", "Bake at 190°C for 10–12 minutes."],
+    about: "Soft, golden French cakes with a gentle lemon scent. Contains wheat, milk and eggs."
+  }, "fruit-danish-pastries": {
+    video: "", photos: [], weight: "6 pastries, about 500 g",
+    ingredients: ["Wheat flour", "Butter", "Milk", "Sugar", "Yeast", "Eggs", "Salt", "Custard", "Fresh fruit"],
+    steps: ["Prepare the laminated dough and chill.", "Cut squares and fold the corners.", "Proof until puffy.", "Fill with custard and fruit.", "Bake at 190°C for 18–20 minutes."],
+    about: "Buttery, flaky pastries with smooth custard and fruit. Contains wheat, milk and eggs."
+  }, "walnut-brownie-bites": {
+    video: "", photos: ["assets/images/walnut-brownie-bites-1.webp","assets/images/walnut-brownie-bites-2.webp","assets/images/walnut-brownie-bites-3.webp"], weight: "12 bites, about 360 g",
+    ingredients: ["Dark chocolate", "Butter", "Sugar", "Eggs", "Wheat flour", "Cocoa", "Walnuts", "Salt"],
+    steps: ["Melt the chocolate and butter.", "Whisk in the sugar and eggs.", "Fold in the flour, cocoa, salt and walnuts.", "Bake at 175°C for 22–25 minutes.", "Cool and cut into bites."],
+    about: "Rich, fudgy brownie bites with toasted walnuts. Contains walnuts, wheat, milk and eggs. May contain soy."
+  }, "vanilla-cupcakes": {
+    video: "", photos: ["assets/images/vanilla-cupcakes-1.webp","assets/images/vanilla-cupcakes-2.webp","assets/images/vanilla-cupcakes-3.webp"], weight: "6 cupcakes, about 420 g",
+    ingredients: ["Wheat flour", "Sugar", "Butter", "Eggs", "Milk", "Baking powder", "Vanilla", "Icing sugar"],
+    steps: ["Cream the butter and sugar.", "Add the eggs and vanilla.", "Fold in the flour, baking powder and milk.", "Bake at 175°C for 20 minutes.", "Cool and pipe the buttercream."],
+    about: "Light, fluffy cupcakes with swirls of vanilla buttercream. Contains wheat, milk and eggs."
+  },
 };
 function $(s) { return document.querySelector(s); }
 function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
